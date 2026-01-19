@@ -1,19 +1,25 @@
-import {defineField, defineType} from 'sanity'
+import {defineField, defineType} from "sanity";
 
 export default defineType({
-  name: 'category',
-  title: 'Category',
-  type: 'document',
+  name: "category",
+  title: "Category",
+  type: "document",
   fields: [
     defineField({
-      name: 'title',
-      title: 'Title',
-      type: 'string',
+      name: "title", 
+      type: "string", 
+      validation: r => r.required()
     }),
     defineField({
-      name: 'description',
-      title: 'Description',
-      type: 'text',
+      name: "slug", 
+      type: "slug", 
+      options: {source: "title"}, 
+      validation: r => r.required()
+    }),
+    defineField({
+      name: "badge", 
+      type: "string", 
+      description: "Texto corto para etiqueta (ej. ESSAY, DEVLOG)"
     }),
   ],
-})
+});
