@@ -35,7 +35,6 @@ export default defineType({
       validation: r => r.required(),
       group: "meta",
     }),
-
     // =========================
     // Taxonomía (ajusta a tu modelo actual)
     // =========================
@@ -54,7 +53,13 @@ export default defineType({
       of: [{ type: "reference", to: [{ type: "tag" }] }],
       group: "content",
     }),
-
+    defineField({
+      name: "excerpt",
+      title: "Excerpt",
+      type: "text",
+      rows: 3,
+      group: "content",
+    }),
     // =========================
     // Autores (usa tu author.ts tal cual)
     // =========================
@@ -112,13 +117,6 @@ export default defineType({
         defineField({ name: "alt", type: "string", title: "Alt text" }),
         defineField({ name: "caption", type: "string", title: "Caption" }),
       ],
-      group: "content",
-    }),
-    defineField({
-      name: "excerpt",
-      title: "Excerpt",
-      type: "text",
-      rows: 3,
       group: "content",
     }),
     defineField({
