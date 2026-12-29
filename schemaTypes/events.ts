@@ -41,6 +41,61 @@ export default defineType({
             group: "meta",
         }),
         defineField({
+            name: "startDate",
+            title: "Inicio",
+            type: "datetime",
+            description: "Antes de elegir la hora, pon el selector en la zona del evento. Déjalo vacío si es recurrente.",
+            group: "content",
+        }),
+        defineField({
+            name: "endDate",
+            title: "Fin",
+            type: "datetime",
+            group: "content",
+            validation: rule => [
+                rule.custom((end, { document }) => {
+                    if (!end) return true;
+                    const start = document?.startDate as string | undefined;
+                    if (!start) return "Indica también el inicio";
+                    return new Date(end) > new Date(start) || "El fin debe ser posterior al inicio";
+                }),
+                rule.custom((end, { document }) =>
+                    end || !document?.startDate || !document?.registrationUrl
+                        || "Sin fin, el botón de registro desaparece al empezar el evento"
+                ).warning(),
+            ],
+        }),
+        defineField({
+            name: "timezone",
+            title: "Zona horaria",
+            type: "string",
+            description: "Nombre IANA, por ejemplo America/Lima",
+            group: "content",
+            validation: rule => rule.custom((zone, { document }) => {
+                if (!zone) return document?.startDate ? "Indica la zona horaria" : true;
+                try {
+                    new Intl.DateTimeFormat("es", { timeZone: zone });
+                    return true;
+                } catch {
+                    return "Zona horaria no válida";
+                }
+            }),
+        }),
+        defineField({
+            name: "location",
+            title: "Lugar",
+            type: "string",
+            description: "Dirección o «En línea»",
+            group: "content",
+        }),
+        defineField({
+            name: "registrationUrl",
+            title: "Enlace de registro",
+            type: "url",
+            group: "content",
+            validation: rule => rule.uri({ scheme: ["https"] }),
+        }),
+        defineField({
             name: "banner",
             title: "Banner image",
             type: "image",
