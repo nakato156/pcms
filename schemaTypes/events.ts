@@ -44,13 +44,15 @@ export default defineType({
             name: "startDate",
             title: "Inicio",
             type: "datetime",
-            description: "Antes de elegir la hora, pon el selector en la zona del evento. Déjalo vacío si es recurrente.",
+            options: { displayTimeZone: "America/Lima" },
+            description: "Hora de Lima. Si el evento es en otra zona, cámbiala en el selector (en Inicio y en Fin) antes de elegir la hora. Déjalo vacío si es recurrente.",
             group: "content",
         }),
         defineField({
             name: "endDate",
             title: "Fin",
             type: "datetime",
+            options: { displayTimeZone: "America/Lima" },
             group: "content",
             validation: rule => [
                 rule.custom((end, { document }) => {
@@ -60,7 +62,7 @@ export default defineType({
                     return new Date(end) > new Date(start) || "El fin debe ser posterior al inicio";
                 }),
                 rule.custom((end, { document }) =>
-                    end || !document?.startDate || !document?.registrationUrl
+                    !!end || !document?.startDate || !document?.registrationUrl
                         || "Sin fin, el botón de registro desaparece al empezar el evento"
                 ).warning(),
             ],
